@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тактический план тренировок</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f0f0f;color:#e8e8e8;padding:16px;max-width:600px;margin:0 auto;min-height:100vh}
+h1{font-size:18px;font-weight:600;color:#fff;margin-bottom:4px}
+.subtitle{font-size:13px;color:#888;margin-bottom:20px}
+.wg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:16px}
+.dp{padding:8px 2px;border-radius:8px;border:1px solid #2a2a2a;text-align:center;cursor:pointer;transition:background .15s;background:#1a1a1a}
+.dp:hover{background:#222}
+.dp.active{border-color:#378ADD;background:#0d2a3d}
+.dp.rest{opacity:.4;cursor:default}
+.dp.rest:hover{background:#1a1a1a}
+.dp .dl{font-size:11px;font-weight:600;color:#ccc;margin-bottom:2px}
+.dp .dtp{font-size:9px;color:#666;line-height:1.3}
+.dp.active .dl{color:#60aaee}
+.sc{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.st{font-size:11px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.badge{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500;text-transform:none;letter-spacing:0}
+.bb{background:#0d2a3d;color:#60aaee}
+.ba{background:#2a1f0a;color:#d4900a}
+.bt{background:#0a2018;color:#2da86a}
+.bc{background:#2a100a;color:#e06040}
+.bp{background:#1a1030;color:#9070e0}
+.er{display:grid;grid-template-columns:1fr auto;align-items:start;gap:8px;padding:8px 0;border-bottom:1px solid #242424}
+.er:last-child{border-bottom:none;padding-bottom:0}
+.en{font-size:14px;color:#e0e0e0;font-weight:500}
+.enote{font-size:12px;color:#666;margin-top:3px;line-height:1.5}
+.es{font-size:13px;color:#666;text-align:right;white-space:nowrap}
+.es strong{color:#bbb;font-weight:500}
+.dh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.dt2{font-size:17px;font-weight:600;color:#fff}
+.dm{font-size:13px;color:#666}
+.mb{background:#2a100a;border-radius:8px;padding:10px 13px;margin-bottom:10px}
+.mh{font-size:13px;font-weight:600;color:#e06040;margin-bottom:4px}
+.mt{font-size:13px;color:#c08070;line-height:1.5}
+.tab-bar{display:flex;gap:5px;margin-bottom:16px;overflow-x:auto;padding-bottom:2px}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab{padding:7px 14px;border-radius:20px;border:1px solid #2a2a2a;font-size:13px;cursor:pointer;white-space:nowrap;color:#888;background:#1a1a1a}
+.tab.active{background:#0d2a3d;border-color:#378ADD;color:#60aaee;font-weight:600}
+.hidden{display:none}
+.cycle-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.cc{background:#141414;border-radius:8px;padding:10px 12px;border:1px solid #222}
+.cw{font-size:11px;color:#555;margin-bottom:4px}
+.cl{font-size:14px;font-weight:600;color:#e0e0e0}
+.cd{font-size:12px;color:#666;margin-top:3px;line-height:1.4}
+.removed{background:#141414;border-radius:8px;padding:10px 13px;margin-bottom:8px;border:1px solid #222}
+.removed p{font-size:13px;color:#666;line-height:1.7}
+.removed strong{color:#aaa;font-weight:500}
+</style>
+</head>
+<body>
+
+<h1>Тактический план тренировок</h1>
+<p class="subtitle">6 дней в неделю · tactical athlete программа</p>
+
+<div class="tab-bar">
+  <button class="tab active" onclick="showTab('plan')">план на неделю</button>
+  <button class="tab" onclick="showTab('cycle')">цикл и цели</button>
+  <button class="tab" onclick="showTab('notes')">заметки</button>
+</div>
+
+<div id="tab-plan">
+  <div class="wg">
+    <div class="dp active" onclick="sel(0)"><div class="dl">ПН</div><div class="dtp">Сила A</div></div>
+    <div class="dp" onclick="sel(1)"><div class="dl">ВТ</div><div class="dtp">Zone-2</div></div>
+    <div class="dp" onclick="sel(2)"><div class="dl">СР</div><div class="dtp">Функц.</div></div>
+    <div class="dp" onclick="sel(3)"><div class="dl">ЧТ</div><div class="dtp">Кардио+ноги</div></div>
+    <div class="dp" onclick="sel(4)"><div class="dl">ПТ</div><div class="dtp">Сила B</div></div>
+    <div class="dp" onclick="sel(5)"><div class="dl">СБ</div><div class="dtp">Техника</div></div>
+    <div class="dp rest"><div class="dl">ВС</div><div class="dtp">Отдых</div></div>
+  </div>
+  <div id="dc"></div>
+</div>
+
+<div id="tab-cycle" class="hidden">
+  <div class="sc">
+    <div class="st">8-недельный цикл <span class="badge bb">прогрессия</span></div>
+    <div class="cycle-grid">
+      <div class="cc"><div class="cw">Нед. 1–3</div><div class="cl">База</div><div class="cd">Техника всех упражнений. 50 приседаний/день. Зафиксировать пульс Zone-2.</div></div>
+      <div class="cc"><div class="cw">Нед. 4–6</div><div class="cl">Рост</div><div class="cd">+2 подтягивания, 100 приседаний/день, кардио +15 мин, интервалы +2 повтора.</div></div>
+      <div class="cc"><div class="cw">Нед. 7</div><div class="cl">Пик</div><div class="cd">Макс. объём. Длинное кардио 80–90 мин. Интервалы на максимуме.</div></div>
+      <div class="cc"><div class="cw">Нед. 8</div><div class="cl">Разгрузка</div><div class="cd">Объём −40%. 3 подхода в силовой. Кардио 30–40 мин. Восстановление.</div></div>
+    </div>
+  </div>
+  <div class="sc">
+    <div class="st">целевые показатели через 6–12 мес</div>
+    <div class="er"><div><div class="en">Подтягивания</div></div><div class="es"><strong>18–20 повт.</strong></div></div>
+    <div class="er"><div><div class="en">Отжимания</div></div><div class="es"><strong>80+</strong></div></div>
+    <div class="er"><div><div class="en">Жим лёжа</div></div><div class="es"><strong>1.0–1.2× вес тела</strong></div></div>
+    <div class="er"><div><div class="en">Бег 5 км</div></div><div class="es"><strong>≈22 мин</strong></div></div>
+    <div class="er"><div><div class="en">Приседания в день</div></div><div class="es"><strong>100 повт.</strong></div></div>
+  </div>
+</div>
+
+<div id="tab-notes" class="hidden">
+  <div class="sc">
+    <div class="st">ежедневные элементы <span class="badge bt">каждый день</span></div>
+    <div class="er"><div><div class="en">Приседания со своим весом</div><div class="enote">100 повт. — разбивай на подходы. В дни с жимом платформой (чт) — 50.</div></div><div class="es"><strong>100 / 50</strong></div></div>
+    <div class="er"><div><div class="en">Подъёмы на носки (икры)</div><div class="enote">Обычные дни — 3×20. День ног (чт) — 5×25.</div></div><div class="es"><strong>3×20 / 5×25</strong></div></div>
+    <div class="er"><div><div class="en">Пресс — подъём согнутых ног в висе</div><div class="enote">Колени к груди, без раскачки. Силовые — 4 подхода, остальные — 3.</div></div><div class="es"><strong>3–4×12</strong></div></div>
+    <div class="er"><div><div class="en">Работа на мешке</div><div class="enote">3×3 мин каждый день. Вт и чт — лёгкий темп как разминка.</div></div><div class="es"><strong>3×3 мин</strong></div></div>
+  </div>
+  <div class="sc">
+    <div class="st">шея лёжа <span class="badge bp">пн, ср, пт, сб</span></div>
+    <div class="er"><div><div class="en">Мост на шее лёжа на спине</div><div class="enote">Затылок на мате, подбородок к груди, удержание 2–3 сек.</div></div><div class="es"><strong>3×15</strong></div></div>
+    <div class="er"><div><div class="en">Боковые наклоны лёжа</div><div class="enote">Лёжа на боку, ухо к плечу, лёгкое сопротивление ладонью.</div></div><div class="es"><strong>2×12 каждую</strong></div></div>
+    <div class="er"><div><div class="en">Изометрия — ладонь ко лбу</div><div class="enote">Давишь лбом в ладонь, ладонь сопротивляется — 5 сек удержание.</div></div><div class="es"><strong>3×5 сек</strong></div></div>
+  </div>
+  <div class="sc">
+    <div class="st">поясница и сосуды <span class="badge bc">защита</span></div>
+    <div class="er"><div><div class="en">Bird-dog + glute bridge перед каждой силовой</div><div class="enote">2×10 и 2×15. Обязательно — без этого к штанге и блокам не подходить.</div></div></div>
+    <div class="er"><div><div class="en">После дня ног (чт) и кардио</div><div class="enote">10–15 мин лёжа, ноги выше сердца. Компрессионные гольфы на всё кардио.</div></div></div>
+  </div>
+  <div class="sc">
+    <div class="st">что убрано из длинной версии <span class="badge ba">сокращения</span></div>
+    <div class="removed">
+      <p><strong>Прыжки</strong> — при ограничениях по сосудам и пояснице наименее приоритетны.</p>
+      <p><strong>Блок ударной мощности</strong> — остался только выброс грифа 3×5 в пн.</p>
+      <p><strong>Трицепс изоляция</strong> — работает во всех жимах и отжиманиях.</p>
+      <p><strong>Бицепс — только в пт</strong>, раз в неделю достаточно.</p>
+      <p><strong>Тяга гантели — только в пт</strong>. Тяга блока два раза закрывает спину.</p>
+      <p><strong>Боковые подъёмы — только в пн</strong>. Жим сидя и Арнольда достаточно.</p>
+      <p><strong>Гиперэкстензия — только пн и пт</strong> вместо трёх раз.</p>
+      <p><strong>Шея — через день</strong>: пн, ср, пт, сб.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const D=[
+{title:"Понедельник — сила A",dur:"≈60–65 мин",s:[
+{t:"разминка",b:"8 мин",bc:"bt",ex:[
+{n:"Скакалка",s:"2 мин",nt:""},
+{n:"Mobility — плечи, грудной отдел, бёдра",s:"3 мин",nt:""},
+{n:"Bird-dog",s:"2×10",nt:"активация кора"},
+{n:"Glute bridge",s:"2×15",nt:"активация ягодиц"},
+]},
+{t:"спина — тяга",b:"вертикаль + горизонталь",bc:"bb",ex:[
+{n:"Подтягивания широким хватом",s:"4×6–8",nt:"отдых 90 сек; с резиной если нужно"},
+{n:"Тяга блока к поясу сидя",s:"4×10–12",nt:"локти вдоль тела, сводишь лопатки в конце"},
+{n:"Face pull на блоке",s:"3×15",nt:"задняя дельта и здоровье плечей"},
+]},
+{t:"грудь и плечи — жим",b:"толчковая",bc:"bb",ex:[
+{n:"Жим штанги лёжа",s:"4×8–10",nt:"лопатки сведены, поясница нейтральная"},
+{n:"Жим гантелей сидя (плечи)",s:"3×10–12",nt:"гантели на уровне ушей, жмём вверх"},
+{n:"Боковые подъёмы гантелей",s:"3×12",nt:"медленно вниз — 3 сек, средняя дельта"},
+]},
+{t:"взрывной акцент",b:"1 упражнение",bc:"ba",ex:[
+{n:"Выброс грифа из стойки",s:"3×5",nt:"лёгкий гриф, взрывное усилие"},
+]},
+{t:"гиперэкстензия + планка",b:"кор и поясница",bc:"ba",ex:[
+{n:"Гиперэкстензия со своим весом",s:"3×15",nt:"медленно вниз, руки на груди"},
+{n:"Планка на предплечьях",s:"3×45 сек",nt:""},
+]},
+{t:"мешок",b:"каждый день",bc:"bc",meshok:true},
+{t:"финиш",b:"обязательно",bc:"bp",ex:[
+{n:"Подъём согнутых ног в висе (пресс)",s:"4×12",nt:"колени к груди, без раскачки"},
+{n:"Подъёмы на носки стоя",s:"3×20",nt:"медленно вниз"},
+{n:"Приседания со своим весом",s:"50 повт.",nt:"день с нагрузкой на ноги — 50"},
+{n:"Шея лёжа",s:"3×15 + 2×12",nt:"мост + боковые + изометрия"},
+]}
+]},
+{title:"Вторник — Zone-2 кардио",dur:"45–60 мин",s:[
+{t:"мешок",b:"лёгкая разминка",bc:"bc",meshok:true,mn:"Лёгкий темп — только разогрев. Техника, не усилие."},
+{t:"кардио Zone-2",b:"аэробная база",bc:"bt",ex:[
+{n:"Велосипед / быстрый шаг / плавание / лёгкий бег",s:"45–60 мин",nt:"Пульс 120–140. Критерий: говоришь предложениями без одышки."},
+]},
+{t:"финиш",b:"обязательно",bc:"bp",ex:[
+{n:"Подъём согнутых ног в висе (пресс)",s:"3×12",nt:""},
+{n:"Подъёмы на носки стоя",s:"3×20",nt:""},
+{n:"Приседания со своим весом",s:"100 повт.",nt:"разбей на подходы"},
+{n:"Ноги вверх лёжа",s:"10–15 мин",nt:"венозный отток"},
+]}
+]},
+{title:"Среда — функциональный круг",dur:"≈60 мин",s:[
+{t:"разминка",b:"8 мин",bc:"bt",ex:[
+{n:"Скакалка + mobility",s:"5 мин",nt:""},
+{n:"Bird-dog + glute bridge",s:"2×10 / 2×15",nt:""},
+]},
+{t:"функциональный круг",b:"4–5 раундов",bc:"bb",ex:[
+{n:"Подтягивания",s:"×8",nt:""},
+{n:"Отжимания",s:"×20",nt:""},
+{n:"Приседания со своим весом",s:"×25",nt:"входят в дневные 100"},
+{n:"Step-ups на скамью",s:"×10 каждую",nt:"без доп. веса"},
+{n:"Тяга к подбородку на резине",s:"×12",nt:"трапеция и средняя дельта"},
+{n:"Отдых между раундами",s:"2 мин",nt:""},
+]},
+{t:"мешок",b:"основной блок",bc:"bc",meshok:true,mn:"Полноценная работа. Стойка, дистанция, комбинации. Это навык — думай, не просто бей."},
+{t:"финиш",b:"обязательно",bc:"bp",ex:[
+{n:"Подъём согнутых ног в висе (пресс)",s:"4×12",nt:""},
+{n:"Подъёмы на носки стоя",s:"3×20",nt:""},
+{n:"Добрать приседания до 100",s:"остаток",nt:"часть уже сделана в круге"},
+{n:"Шея лёжа",s:"3×15 + 2×12",nt:""},
+]}
+]},
+{title:"Четверг — кардио + день ног",dur:"65–75 мин",s:[
+{t:"мешок",b:"разминка",bc:"bc",meshok:true,mn:"Лёгкий темп. Только разогрев перед длинным кардио."},
+{t:"кардио Zone-2",b:"аэробная база",bc:"bt",ex:[
+{n:"Велосипед / ходьба / плавание",s:"40–50 мин",nt:"Пульс 120–140. Главный день аэробной базы в неделе."},
+]},
+{t:"ноги",b:"без осевой нагрузки",bc:"bb",ex:[
+{n:"Жим платформой (leg press)",s:"4×12–15",nt:"Ноги на ширине плеч в середине платформы. Спина прижата. Единственное упражнение с весом."},
+{n:"Split squat со своим весом",s:"3×12 каждую",nt:"Передняя нога на полу, задняя на скамье. Корпус прямой."},
+{n:"Подъёмы на носки — двойная норма",s:"5×25",nt:"День икр. Медленно вниз — 3–4 сек."},
+]},
+{t:"финиш",b:"обязательно",bc:"bp",ex:[
+{n:"Подъём согнутых ног в висе (пресс)",s:"3×12",nt:""},
+{n:"Приседания со своим весом",s:"50 повт.",nt:"день ног — норма 50"},
+{n:"Ноги вверх лёжа",s:"10–15 мин",nt:"обязательно после дня ног"},
+]}
+]},
+{title:"Пятница — сила B + интервалы",dur:"≈65–70 мин",s:[
+{t:"разминка",b:"8 мин",bc:"bt",ex:[
+{n:"Скакалка + mobility",s:"5 мин",nt:""},
+{n:"Bird-dog + glute bridge",s:"2×10 / 2×15",nt:""},
+]},
+{t:"спина — тяга",b:"вертикаль + горизонталь",bc:"bb",ex:[
+{n:"Подтягивания обратным хватом",s:"4×максимум",nt:"Записывай повторения каждую неделю — главный маркер прогресса."},
+{n:"Тяга блока к поясу сидя",s:"4×10–12",nt:"можно поменять хват — нейтральный или широкий"},
+{n:"Тяга гантели в наклоне",s:"3×10 каждой",nt:"спина параллельна полу, локоть вдоль тела"},
+]},
+{t:"грудь и плечи — жим",b:"толчковая",bc:"bb",ex:[
+{n:"Жим гантелей лёжа",s:"4×10–12",nt:"большая амплитуда чем штанга — хорошая вариация"},
+{n:"Жим Арнольда сидя",s:"3×10",nt:"начало — гантели у плеч ладонями к себе, разворот в верхней точке. Все три пучка дельт."},
+]},
+{t:"бицепс",b:"1 раз в неделю",bc:"ba",ex:[
+{n:"Сгибания гантелей стоя",s:"3×10–12",nt:"поочерёдно, локоть не уходит вперёд"},
+]},
+{t:"гиперэкстензия + планка",b:"кор и поясница",bc:"ba",ex:[
+{n:"Гиперэкстензия со своим весом",s:"3×15",nt:""},
+{n:"Боковая планка",s:"3×30 сек каждую",nt:""},
+]},
+{t:"мешок",b:"каждый день",bc:"bc",meshok:true},
+{t:"интервалы",b:"финишный блок",bc:"ba",ex:[
+{n:"Вариант А: бег 400 м",s:"6–8 повт.",nt:"отдых 90 сек лёгкой ходьбой между повторами"},
+{n:"Вариант Б: велосипед 30 сек быстро",s:"8 повт.",nt:"если колени или спина — велосипед предпочтительнее"},
+]},
+{t:"финиш",b:"обязательно",bc:"bp",ex:[
+{n:"Подъём согнутых ног в висе (пресс)",s:"4×12",nt:""},
+{n:"Подъёмы на носки стоя",s:"3×20",nt:""},
+{n:"Приседания со своим весом",s:"50 повт.",nt:""},
+{n:"Шея лёжа",s:"3×15 + 2×12",nt:""},
+]}
+]},
+{title:"Суббота — техника + лёгкий функционал",dur:"≈55 мин",s:[
+{t:"мешок",b:"основной блок",bc:"bc",meshok:true,mn:"День качества. Не скорость и не сила — точность: стойка, дистанция, вход, комбинации. Думай о каждом ударе."},
+{t:"техника",b:"дополнительно",bc:"ba",ex:[
+{n:"Shadowboxing с перемещениями",s:"3×3 мин",nt:"уклоны, входы, footwork — в зеркало"},
+]},
+{t:"лёгкий функционал",b:"15 мин",bc:"bb",ex:[
+{n:"Kettlebell swings",s:"3×15",nt:"бёдра делают работу, не поясница"},
+{n:"Walking lunges без веса",s:"3×12 каждую",nt:""},
+{n:"Dead bug",s:"3×10",nt:"поясница прижата к полу на протяжении всего движения"},
+]},
+{t:"финиш",b:"обязательно",bc:"bp",ex:[
+{n:"Подъём согнутых ног в висе (пресс)",s:"3×12",nt:""},
+{n:"Подъёмы на носки стоя",s:"3×20",nt:""},
+{n:"Приседания со своим весом",s:"100 повт.",nt:""},
+{n:"Шея лёжа",s:"3×15 + 2×12",nt:""},
+]}
+]}
+];
+
+function meshokHtml(note){
+const t=note||"3 раунда × 3 мин. Отдых 1 мин между раундами. Акцент: стойка, дыхание, комбинации (джеб–кросс–хук).";
+return`<div class="mb"><div class="mh">работа на мешке — 3×3 мин</div><div class="mt">${t}</div></div>`;
+}
+
+function renderDay(i){
+const d=D[i];
+let h=`<div class="dh"><div class="dt2">${d.title}</div><div class="dm">${d.dur}</div></div>`;
+for(const s of d.s){
+h+=`<div class="sc"><div class="st">${s.t} <span class="badge ${s.bc}">${s.b}</span></div>`;
+if(s.meshok){h+=meshokHtml(s.mn);}
+else{for(const e of(s.ex||[])){h+=`<div class="er"><div><div class="en">${e.n}</div>${e.nt?`<div class="enote">${e.nt}</div>`:''}</div><div class="es"><strong>${e.s}</strong></div></div>`;}}
+h+=`</div>`;
+}
+return h;
+}
+
+function sel(i){
+document.querySelectorAll('.dp').forEach((p,j)=>p.classList.toggle('active',j===i));
+document.getElementById('dc').innerHTML=renderDay(i);
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showTab(n){
+['plan','cycle','notes'].forEach(t=>{document.getElementById('tab-'+t).classList.toggle('hidden',t!==n);});
+document.querySelectorAll('.tab').forEach((b,i)=>{b.classList.toggle('active',['plan','cycle','notes'][i]===n);});
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+sel(0);
+</script>
+</body>
+</html>
